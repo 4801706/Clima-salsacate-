@@ -6,97 +6,103 @@
   <title>Estación Meteorológica Salsacate</title>
   <style>
     :root {
-      --bg: #eef3f8;
+      --bg: #e7eff7;
       --card: #ffffff;
-      --ink: #132238;
-      --muted: #52657d;
-      --accent: #1d5fa7;
-      --accent-2: #0f3d73;
-      --ok: #1b7a43;
-      --warn: #b4690e;
-      --line: #d4dfec;
+      --ink: #102033;
+      --muted: #52677d;
+      --accent: #15589c;
+      --accent-2: #0b3461;
+      --gold: #f0b429;
+      --rain: #2b7de9;
+      --line: #d4e0ec;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
       font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
-      background: var(--bg);
+      background: radial-gradient(circle at top, #dce9f5 0%, var(--bg) 55%);
       color: var(--ink);
     }
     .hero {
-      background: linear-gradient(135deg, #0f3d73 0%, #1d5fa7 55%, #4a89c7 100%);
+      background: linear-gradient(135deg, #0b3461 0%, #15589c 58%, #3c82c4 100%);
       color: #fff;
       padding: 20px 16px 14px;
-      border-bottom: 4px solid #f0b429;
+      border-bottom: 4px solid var(--gold);
     }
     .wrap { max-width: 980px; margin: 0 auto; }
-    .hero h1 { margin: 0; font-size: 1.65rem; }
-    .hero p { margin: 4px 0 0; opacity: 0.92; font-size: 0.95rem; }
-    .nav {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 14px;
-    }
+    .hero-top { display: flex; align-items: center; gap: 12px; }
+    .hero h1 { margin: 0; font-size: 1.6rem; }
+    .hero p { margin: 3px 0 0; opacity: 0.92; font-size: 0.93rem; }
+    .nav { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
     .nav button {
       border: 0;
       background: rgba(255,255,255,0.16);
       color: #fff;
       padding: 8px 12px;
-      border-radius: 8px;
+      border-radius: 999px;
       cursor: pointer;
       font-weight: 600;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
     }
     .nav button.active { background: #fff; color: var(--accent-2); }
     main { padding: 16px; }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
       gap: 12px;
       margin-bottom: 12px;
     }
     .card {
       background: var(--card);
       border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 14px;
+      border-radius: 14px;
+      padding: 15px;
+      box-shadow: 0 4px 14px rgba(11, 52, 97, 0.05);
     }
-    .card h2, .card h3 { margin: 0 0 8px; font-size: 1.05rem; color: var(--accent-2); }
-    .temp-big { font-size: 2.6rem; font-weight: 800; line-height: 1.05; }
+    .card h2, .card h3 { margin: 0 0 10px; font-size: 1.05rem; color: var(--accent-2); }
+    .now-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .temp-big { font-size: 2.65rem; font-weight: 800; line-height: 1; }
     .muted { color: var(--muted); font-size: 0.88rem; }
     .pill {
       display: inline-block;
       background: #e6f0fa;
       color: var(--accent-2);
-      padding: 3px 8px;
+      padding: 4px 10px;
       border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      margin-top: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-top: 8px;
     }
-    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
-    th, td { border-bottom: 1px solid var(--line); padding: 7px 6px; text-align: left; }
-    th { color: var(--accent-2); background: #f4f8fc; }
+    .kv { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; font-size: 0.92rem; }
+    .kv span:nth-child(even) { font-weight: 700; text-align: right; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td { border-bottom: 1px solid var(--line); padding: 8px 6px; text-align: left; }
+    th { color: var(--accent-2); background: #f4f8fc; white-space: nowrap; }
+    .nowrap { white-space: nowrap; }
+    tfoot td { font-weight: 700; background: #f4f8fc; }
+    .bar-wrap { width: 96px; background: #e6eff8; border-radius: 999px; overflow: hidden; height: 8px; margin-top: 4px; }
+    .bar { height: 100%; background: linear-gradient(90deg, #56a3f5, var(--rain)); }
     .forecast-row {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(115px, 1fr));
-      gap: 8px;
+      grid-template-columns: repeat(auto-fit, minmax(122px, 1fr));
+      gap: 9px;
     }
     .day-box {
       border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 10px;
+      border-radius: 12px;
+      padding: 11px 8px;
       text-align: center;
-      background: #f9fbfe;
+      background: linear-gradient(180deg, #ffffff 0%, #f4f8fd 100%);
     }
+    .day-box .ico { font-size: 1.5rem; margin: 4px 0; }
     .tab { display: none; }
     .tab.active { display: block; }
     input, textarea, button.action {
       font: inherit;
-      border-radius: 8px;
+      border-radius: 9px;
       border: 1px solid var(--line);
-      padding: 8px 10px;
+      padding: 8px 11px;
     }
     button.action {
       background: var(--accent);
@@ -106,19 +112,19 @@
       cursor: pointer;
     }
     .row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
-    footer {
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.84rem;
-      padding: 18px 12px 28px;
-    }
+    footer { text-align: center; color: var(--muted); font-size: 0.84rem; padding: 18px 12px 28px; }
   </style>
 </head>
 <body>
   <header class="hero">
     <div class="wrap">
-      <h1>Estación Meteorológica Salsacate</h1>
-      <p>Salsacate · Departamento Pocho · Córdoba (~929 m s. n. m.)</p>
+      <div class="hero-top">
+        <div id="hero-ico" style="font-size:2rem;">⛅</div>
+        <div>
+          <h1>Estación Meteorológica Salsacate</h1>
+          <p>Salsacate · Departamento Pocho · Córdoba (~929 m s. n. m.)</p>
+        </div>
+      </div>
       <div class="nav" id="nav">
         <button class="active" data-tab="inicio">Inicio</button>
         <button data-tab="pronostico">Pronóstico</button>
@@ -135,23 +141,32 @@
       <div class="grid">
         <div class="card">
           <h2>Estado actual</h2>
-          <div class="temp-big" id="cur-temp">18.5 °C</div>
-          <div class="muted" id="cur-feels">Sensación térmica: 18.5 °C</div>
+          <div class="now-row">
+            <div>
+              <div class="temp-big" id="cur-temp">18.5 °C</div>
+              <div class="muted" id="cur-feels">Sensación térmica: 18.5 °C</div>
+            </div>
+            <div id="cur-ico" style="font-size:2.6rem;">⛅</div>
+          </div>
           <div class="pill" id="cur-source">Respaldo Salsacate · Sin permisos</div>
         </div>
         <div class="card">
           <h2>Variables</h2>
-          <p><strong>Humedad:</strong> <span id="cur-hum">76 %</span></p>
-          <p><strong>Presión:</strong> <span id="cur-pres">1013 mb</span></p>
-          <p><strong>Viento:</strong> <span id="cur-wind">Suave · NE</span></p>
-          <p class="muted" id="cur-time">Actualizado: referencia local</p>
+          <div class="kv">
+            <span>Humedad</span><span id="cur-hum">76 %</span>
+            <span>Presión</span><span id="cur-pres">1013 mb</span>
+            <span>Viento</span><span id="cur-wind">Suave · NE</span>
+            <span>Actualizado</span><span id="cur-time">Referencia local</span>
+          </div>
         </div>
         <div class="card">
           <h2>Lluvia y extremos 2026</h2>
-          <p><strong>Acumulado 2026:</strong> <span id="rain-year">350 mm</span></p>
-          <p><strong>Máxima año:</strong> 35 °C (13/11/2026)</p>
-          <p><strong>Mínima año:</strong> 1 °C (12/09/2026)</p>
-          <p><strong>Día más lluvioso:</strong> 39 mm (17/10/2026)</p>
+          <div class="kv">
+            <span>Acumulado 2026</span><span id="rain-year">350 mm</span>
+            <span>Máxima año</span><span class="nowrap">35 °C (13/11/2026)</span>
+            <span>Mínima año</span><span class="nowrap">1 °C (12/09/2026)</span>
+            <span>Día más lluvioso</span><span class="nowrap">39 mm (17/10/2026)</span>
+          </div>
         </div>
       </div>
 
@@ -174,12 +189,21 @@
     <section id="lluvias" class="tab">
       <div class="card">
         <h2>Lluvias y temperaturas mensuales (2026)</h2>
-        <table>
-          <thead>
-            <tr><th>Mes</th><th>Mínima</th><th>Máxima</th><th>Lluvia</th></tr>
-          </thead>
-          <tbody id="tabla-meses"></tbody>
-        </table>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Mes</th>
+                <th>Mínima</th>
+                <th>Máxima</th>
+                <th>Lluvia</th>
+                <th>Día + lluvia</th>
+              </tr>
+            </thead>
+            <tbody id="tabla-meses"></tbody>
+            <tfoot id="pie-meses"></tfoot>
+          </table>
+        </div>
       </div>
     </section>
 
@@ -203,7 +227,7 @@
           <li>Temperatura máxima: <strong>35 °C</strong> (13/11/2026)</li>
           <li>Temperatura mínima: <strong>1 °C</strong> (12/09/2026)</li>
           <li>Día de mayor lluvia: <strong>39 mm</strong> (17/10/2026)</li>
-          <li>Lluvia acumulada 2026: <strong>350 mm</strong></li>
+          <li>Lluvia acumulada 2026: <strong id="archivo-rain">350 mm</strong></li>
         </ul>
       </div>
     </section>
@@ -211,7 +235,7 @@
     <section id="obs" class="tab">
       <div class="card">
         <h2>Mi Observación (PIN local en este navegador)</h2>
-        <p class="muted">PIN por defecto: <strong>1234</strong> (cambiálo si querés; se guarda solo en tu equipo).</p>
+        <p class="muted">PIN por defecto: <strong>1234</strong> (se guarda solo en este equipo).</p>
         <div class="row">
           <input id="pin-input" type="password" placeholder="PIN" style="width:120px;" />
           <button class="action" id="btn-unlock">Desbloquear</button>
@@ -220,6 +244,8 @@
           <textarea id="obs-text" rows="4" style="width:100%;" placeholder="Ej.: Actividad eléctrica al oeste, nivel Río Jaime..."></textarea>
           <div class="row">
             <button class="action" id="btn-save-obs">Guardar nota</button>
+            <input id="new-pin" type="password" placeholder="Nuevo PIN" style="width:120px;" />
+            <button class="action" id="btn-save-pin">Cambiar PIN</button>
           </div>
         </div>
       </div>
@@ -230,55 +256,94 @@
 
   <script>
     const MESES_2026 = [
-      { mes: "Septiembre", min: "1 °C (12/09)", max: "33 °C (27/09)", lluvia: "27 mm" },
-      { mes: "Octubre",    min: "7 °C (17/10)", max: "27 °C (21/10)", lluvia: "135 mm" },
-      { mes: "Noviembre",  min: "7 °C (09/11)", max: "35 °C (13/11)", lluvia: "77 mm" },
-      { mes: "Diciembre",  min: "11 °C (03/12)", max: "35 °C (23/12)", lluvia: "111 mm" }
+      { mes: "Septiembre", min: "1 °C (12/09/2026)", max: "33 °C (27/09/2026)", mm: 27, diaMax: "18 mm · 10/09/2026" },
+      { mes: "Octubre",    min: "7 °C (17/10/2026)", max: "27 °C (21/10/2026)", mm: 135, diaMax: "39 mm · 17/10/2026" },
+      { mes: "Noviembre",  min: "7 °C (09/11/2026)", max: "35 °C (13/11/2026)", mm: 77, diaMax: "20 mm · 17/11/2026" },
+      { mes: "Diciembre",  min: "11 °C (03/12/2026)", max: "35 °C (23/12/2026)", mm: 111, diaMax: "37 mm · 18/12/2026" }
     ];
 
     const FALLBACK_DAYS = [
-      { d: "Hoy", max: 28, min: 16, txt: "Soleado" },
-      { d: "Sáb", max: 30, min: 17, txt: "Despejado" },
-      { d: "Dom", max: 27, min: 18, txt: "Algo nublado" },
-      { d: "Lun", max: 29, min: 17, txt: "Variable" },
-      { d: "Mar", max: 30, min: 17, txt: "Caluroso" }
+      { d: "Hoy", max: 28, min: 16, code: 1 },
+      { d: "Lun", max: 30, min: 17, code: 0 },
+      { d: "Mar", max: 27, min: 18, code: 2 },
+      { d: "Mié", max: 29, min: 17, code: 3 },
+      { d: "Jue", max: 30, min: 17, code: 61 }
     ];
 
+    function wmoInfo(code) {
+      if (code === 0) return { ico: "☀️", txt: "Despejado" };
+      if (code <= 2) return { ico: "⛅", txt: "Algo nublado" };
+      if (code === 3) return { ico: "☁️", txt: "Nublado" };
+      if (code >= 51 && code <= 67) return { ico: "🌧️", txt: "Lluvia" };
+      if (code >= 80 && code <= 82) return { ico: "🌦️", txt: "Chaparrones" };
+      if (code >= 95) return { ico: "⛈️", txt: "Tormenta" };
+      return { ico: "🌤️", txt: "Variable" };
+    }
+
     function renderMeses() {
+      const maxMm = Math.max(...MESES_2026.map(m => m.mm), 1);
+      const totalMm = MESES_2026.reduce((acc, m) => acc + m.mm, 0);
+      const promMm = Math.round(totalMm / MESES_2026.length);
+      document.getElementById("rain-year").textContent = `${totalMm} mm`;
+      document.getElementById("archivo-rain").textContent = `${totalMm} mm`;
+
       const tb = document.getElementById("tabla-meses");
-      tb.innerHTML = MESES_2026.map(r =>
-        `<tr><td>${r.mes}</td><td>${r.min}</td><td>${r.max}</td><td>${r.lluvia}</td></tr>`
-      ).join("");
+      tb.innerHTML = MESES_2026.map(r => {
+        const pct = Math.round((r.mm / maxMm) * 100);
+        return `<tr>
+          <td class="nowrap"><strong>${r.mes}</strong></td>
+          <td class="nowrap">${r.min}</td>
+          <td class="nowrap">${r.max}</td>
+          <td class="nowrap">${r.mm} mm<div class="bar-wrap"><div class="bar" style="width:${pct}%"></div></div></td>
+          <td class="nowrap">${r.diaMax}</td>
+        </tr>`;
+      }).join("");
+
+      document.getElementById("pie-meses").innerHTML = `<tr>
+        <td colspan="3">Total / Promedio (${MESES_2026.length} meses)</td>
+        <td class="nowrap">${totalMm} mm</td>
+        <td class="nowrap">Prom.: ${promMm} mm/mes</td>
+      </tr>`;
     }
 
     function renderDays(days) {
-      const html = days.map(x =>
-        `<div class="day-box"><strong>${x.d}</strong><div class="muted">${x.txt}</div><div>Máx: <strong>${x.max} °C</strong></div><div>Mín: ${x.min} °C</div></div>`
-      ).join("");
+      const html = days.map(x => {
+        const info = wmoInfo(x.code ?? 1);
+        return `<div class="day-box">
+          <strong>${x.d}</strong>
+          <div class="ico">${info.ico}</div>
+          <div class="muted">${info.txt}</div>
+          <div>Máx: <strong>${x.max} °C</strong></div>
+          <div>Mín: ${x.min} °C</div>
+        </div>`;
+      }).join("");
       document.getElementById("forecast-strip").innerHTML = html;
       document.getElementById("forecast-full").innerHTML = html;
     }
 
     async function loadOpenMeteo() {
-      const url = "https://api.open-meteo.com/v1/forecast?latitude=-31.32&longitude=-65.06&current=temperature_2m,apparent_temperature,relative_humidity_2m,surface_pressure,wind_speed_10m,wind_direction_10m&daily=temperature_2m_max,temperature_2m_min&timezone=America%2FArgentina%2FCordoba&forecast_days=5";
+      const url = "https://api.open-meteo.com/v1/forecast?latitude=-31.32&longitude=-65.06&current=temperature_2m,apparent_temperature,relative_humidity_2m,surface_pressure,wind_speed_10m,wind_direction_10m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=America%2FArgentina%2FCordoba&forecast_days=5";
       try {
         const res = await fetch(url);
         if (!res.ok) throw new Error("HTTP");
         const data = await res.json();
         const c = data.current;
+        const info = wmoInfo(c.weather_code);
+        document.getElementById("cur-ico").textContent = info.ico;
+        document.getElementById("hero-ico").textContent = info.ico;
         document.getElementById("cur-temp").textContent = `${Math.round(c.temperature_2m * 10) / 10} °C`;
-        document.getElementById("cur-feels").textContent = `Sensación térmica: ${Math.round(c.apparent_temperature * 10) / 10} °C`;
+        document.getElementById("cur-feels").textContent = `${info.txt} · ST ${Math.round(c.apparent_temperature * 10) / 10} °C`;
         document.getElementById("cur-hum").textContent = `${c.relative_humidity_2m} %`;
         document.getElementById("cur-pres").textContent = `${Math.round(c.surface_pressure)} mb`;
         document.getElementById("cur-wind").textContent = `${Math.round(c.wind_speed_10m)} km/h · ${Math.round(c.wind_direction_10m)}°`;
         document.getElementById("cur-source").textContent = "Open-Meteo en vivo";
-        document.getElementById("cur-time").textContent = `Actualizado: ${new Date().toLocaleTimeString("es-AR", { hour: "2-digit", minute: "2-digit" })} h`;
+        document.getElementById("cur-time").textContent = new Date().toLocaleTimeString("es-AR", { hour: "2-digit", minute: "2-digit" });
 
         const days = data.daily.time.map((t, i) => ({
           d: t.slice(5).split("-").reverse().join("/"),
           max: Math.round(data.daily.temperature_2m_max[i]),
           min: Math.round(data.daily.temperature_2m_min[i]),
-          txt: "Open-Meteo"
+          code: data.daily.weather_code[i]
         }));
         renderDays(days);
       } catch {
@@ -322,6 +387,14 @@
     document.getElementById("btn-save-obs").addEventListener("click", () => {
       localStorage.setItem("salsacate_obs", document.getElementById("obs-text").value);
       alert("Nota guardada en este navegador.");
+    });
+
+    document.getElementById("btn-save-pin").addEventListener("click", () => {
+      const np = document.getElementById("new-pin").value.trim();
+      if (np.length >= 4) {
+        localStorage.setItem("salsacate_pin", np);
+        alert("PIN actualizado en este navegador.");
+      }
     });
 
     renderMeses();
