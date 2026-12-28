@@ -280,6 +280,12 @@
       return { ico: "🌤️", txt: "Variable" };
     }
 
+    function degToCard(deg) {
+      if (deg === null || deg === undefined || Number.isNaN(Number(deg))) return "";
+      const dirs = ["N", "NE", "E", "SE", "S", "SO", "O", "NO"];
+      return dirs[Math.round((((Number(deg) % 360) + 360) % 360) / 45) % 8];
+    }
+
     function renderMeses() {
       const maxMm = Math.max(...MESES_2026.map(m => m.mm), 1);
       const totalMm = MESES_2026.reduce((acc, m) => acc + m.mm, 0);
@@ -322,20 +328,25 @@
     }
 
     async function loadOpenMeteo() {
-      const url = "https://api.open-meteo.com/v1/forecast?latitude=-31.32&longitude=-65.06&current=temperature_2m,apparent_temperature,relative_humidity_2m,surface_pressure,wind_speed_10m,wind_direction_10m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=America%2FArgentina%2FCordoba&forecast_days=5";
+      const url = "https://api.open-meteo.com/v1/forecast?latitude=-31.32&longitude=-65.06&current=temperature_2m,apparent_temperature,relative_humidity_2m,pressure_msl,wind_speed_10m,wind_direction_10m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=America%2FArgentina%2FCordoba&forecast_days=5";
       try {
         const res = await fetch(url);
         if (!res.ok) throw new Error("HTTP");
         const data = await res.json();
         const c = data.current;
         const info = wmoInfo(c.weather_code);
+        const pres = c.pressure_msl ?? c.surface_pressure;
+        const dir = degToCard(c.wind_direction_10m);
+
         document.getElementById("cur-ico").textContent = info.ico;
         document.getElementById("hero-ico").textContent = info.ico;
         document.getElementById("cur-temp").textContent = `${Math.round(c.temperature_2m * 10) / 10} °C`;
         document.getElementById("cur-feels").textContent = `${info.txt} · ST ${Math.round(c.apparent_temperature * 10) / 10} °C`;
         document.getElementById("cur-hum").textContent = `${c.relative_humidity_2m} %`;
-        document.getElementById("cur-pres").textContent = `${Math.round(c.surface_pressure)} mb`;
-        document.getElementById("cur-wind").textContent = `${Math.round(c.wind_speed_10m)} km/h · ${Math.round(c.wind_direction_10m)}°`;
+        document.getElementById("cur-pres").textContent = `${Math.round(pres)} mb`;
+        document.getElementById("cur-wind").textContent = dir
+          ? `${Math.round(c.wind_speed_10m)} km/h · ${dir}`
+          : `${Math.round(c.wind_speed_10m)} km/h`;
         document.getElementById("cur-source").textContent = "Open-Meteo en vivo";
         document.getElementById("cur-time").textContent = new Date().toLocaleTimeString("es-AR", { hour: "2-digit", minute: "2-digit" });
 
