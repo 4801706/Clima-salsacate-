@@ -104,6 +104,7 @@
       border: 1px solid var(--line);
       padding: 8px 11px;
     }
+    textarea { width: 100%; min-height: 90px; }
     button.action {
       background: var(--accent);
       color: #fff;
@@ -111,7 +112,8 @@
       font-weight: 600;
       cursor: pointer;
     }
-    .row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; align-items: center; }
+    .bitacora-item { margin-bottom: 12px; border: 1px solid var(--line); padding: 10px 12px; border-radius: 10px; background: #fafcff; }
     footer { text-align: center; color: var(--muted); font-size: 0.84rem; padding: 18px 12px 28px; }
   </style>
 </head>
@@ -232,14 +234,29 @@
       </div>
     </section>
 
-   
-        <section id="obs" class="tab">
-  <div class="card">
-    <h2>Observaciones</h2>
-    <div id="lista-bitacora">Cargando...</div>
-  </div>
-</section>
-   
+    <section id="obs" class="tab">
+      <div class="card" style="margin-bottom:12px;">
+        <h2>Notas locales (PIN)</h2>
+        <div class="row">
+          <input id="pin-input" type="password" inputmode="numeric" maxlength="8" placeholder="PIN (por defecto 1234)" style="max-width:190px;" />
+          <button class="action" id="btn-unlock">Desbloquear</button>
+          <span class="muted" id="pin-status"></span>
+        </div>
+        <div id="obs-panel" style="display:none; margin-top:12px;">
+          <textarea id="obs-text" placeholder="Escribí una observación local..."></textarea>
+          <div class="row">
+            <button class="action" id="btn-save-obs">Guardar nota</button>
+            <input id="new-pin" type="password" inputmode="numeric" maxlength="8" placeholder="Nuevo PIN (mín. 4)" style="max-width:180px;" />
+            <button class="action" id="btn-save-pin">Cambiar PIN</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Observaciones (planilla)</h2>
+        <div id="lista-bitacora">Cargando...</div>
+      </div>
+    </section>
   </main>
 
   <footer>Estación Meteorológica Salsacate · Conocer el clima, también es disfrutar nuestro lugar</footer>
@@ -259,6 +276,30 @@
       { d: "Mié", max: 29, min: 17, code: 3 },
       { d: "Jue", max: 30, min: 17, code: 61 }
     ];
+
+    function parseCSV(text) {
+      const rows = [];
+      let row = [], cur = "", inQuotes = false;
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i], next = text[i + 1];
+        if (ch === '"' && inQuotes && next === '"') { cur += '"'; i++; continue; }
+        if (ch === '"') { inQuotes = !inQuotes; continue; }
+        if (ch === "," && !inQuotes) { row.push(cur); cur = ""; continue; }
+        if ((ch === "\n" || ch === "\r") && !inQuotes) {
+          if (ch === "\r" && next === "\n") i++;
+          row.push(cur);
+          if (row.some(c => c.trim() !== "")) rows.push(row);
+          row = []; cur = ""; continue;
+        }
+        cur += ch;
+      }
+      if (cur || row.length) { row.push(cur); rows.push(row); }
+      return rows;
+    }
+
+    function escapeHTML(str) {
+      return String(str).replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+    }
 
     function wmoInfo(code) {
       if (code === 0) return { ico: "☀️", txt: "Despejado" };
@@ -283,8 +324,7 @@
       document.getElementById("rain-year").textContent = `${totalMm} mm`;
       document.getElementById("archivo-rain").textContent = `${totalMm} mm`;
 
-      const tb = document.getElementById("tabla-meses");
-      tb.innerHTML = MESES_2026.map(r => {
+      document.getElementById("tabla-meses").innerHTML = MESES_2026.map(r => {
         const pct = Math.round((r.mm / maxMm) * 100);
         return `<tr>
           <td class="nowrap"><strong>${r.mes}</strong></td>
@@ -306,7 +346,7 @@
       const html = days.map(x => {
         const info = wmoInfo(x.code ?? 1);
         return `<div class="day-box">
-          <strong>${x.d}</strong>
+          <strong>${escapeHTML(x.d)}</strong>
           <div class="ico">${info.ico}</div>
           <div class="muted">${info.txt}</div>
           <div>Máx: <strong>${x.max} °C</strong></div>
@@ -368,72 +408,81 @@
       const st = document.getElementById("csv-status");
       if (!u) return;
       try {
-        const txt = await (await fetch(u)).text();
+        const res = await fetch(u, { cache: "no-store" });
+        if (!res.ok) throw new Error("HTTP");
+        const txt = await res.text();
+        const rows = parseCSV(txt);
         localStorage.setItem("salsacate_csv_url", u);
-        st.textContent = `CSV leído (${txt.split("\n").length} filas).`;
+        st.textContent = `CSV leído (${rows.length} filas).`;
       } catch {
-        st.textContent = "No se pudo leer el CSV (revisá que sea público).";
+        st.textContent = "No se pudo leer el CSV (revisá que sea público o permita CORS).";
       }
     });
 
+    const pinStatus = document.getElementById("pin-status");
     document.getElementById("btn-unlock").addEventListener("click", () => {
-      const pin = document.getElementById("pin-input").value;
+      const pin = document.getElementById("pin-input").value.trim();
       const savedPin = localStorage.getItem("salsacate_pin") || "1234";
       if (pin === savedPin) {
         document.getElementById("obs-panel").style.display = "block";
         document.getElementById("obs-text").value = localStorage.getItem("salsacate_obs") || "";
+        pinStatus.textContent = "Desbloqueado.";
+      } else {
+        pinStatus.textContent = "PIN incorrecto.";
       }
     });
 
     document.getElementById("btn-save-obs").addEventListener("click", () => {
       localStorage.setItem("salsacate_obs", document.getElementById("obs-text").value);
-      alert("Nota guardada en este navegador.");
+      pinStatus.textContent = "Nota guardada en este navegador.";
     });
 
     document.getElementById("btn-save-pin").addEventListener("click", () => {
       const np = document.getElementById("new-pin").value.trim();
       if (np.length >= 4) {
         localStorage.setItem("salsacate_pin", np);
-        alert("PIN actualizado en este navegador.");
+        document.getElementById("new-pin").value = "";
+        pinStatus.textContent = "PIN actualizado en este navegador.";
+      } else {
+        pinStatus.textContent = "El PIN debe tener al menos 4 dígitos.";
       }
     });
+
+    async function loadBitacora() {
+      const url = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTauogsItYVqzQpB3cln8hI9BgYSuL1IrqkT8KDFfl8x9cyCMSx7mzrcs31Bju-b7ooTY9QnYJWrZnF/pub?gid=402558467&single=true&output=csv";
+      const fotos = { "2026-12-18": "IMG_20261218_075525.jpg" };
+      const cont = document.getElementById("lista-bitacora");
+      if (!cont) return;
+      try {
+        const res = await fetch(url, { cache: "no-store" });
+        if (!res.ok) throw new Error("HTTP");
+        const filas = parseCSV(await res.text()).slice(1);
+        const items = filas.map(r => {
+          const f = (r[7] || "").trim();
+          const desc = (r[8] || "").trim();
+          const m = f.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+          const iso = m ? `${m[3]}-${m[2].padStart(2,"0")}-${m[1].padStart(2,"0")}` : f;
+          return { f, iso, desc };
+        }).filter(x => x.desc && x.desc.toLowerCase() !== "eventos especiales");
+
+        cont.innerHTML = items.map(x => `
+          <article class="bitacora-item">
+            <strong>${escapeHTML(x.f)}</strong>
+            ${fotos[x.iso] ? `<div><img src="${escapeHTML(fotos[x.iso])}" alt="Foto ${escapeHTML(x.f)}" style="max-width:100%;border-radius:6px;margin:6px 0;"></div>` : ""}
+            <p style="margin:4px 0 0;">${escapeHTML(x.desc)}</p>
+          </article>
+        `).join("") || "Sin datos.";
+      } catch {
+        cont.textContent = "No se pudo cargar la bitácora.";
+      }
+    }
 
     renderMeses();
     renderDays(FALLBACK_DAYS);
     const savedCsv = localStorage.getItem("salsacate_csv_url");
     if (savedCsv) document.getElementById("csv-url").value = savedCsv;
     loadOpenMeteo();
+    loadBitacora();
   </script>
-  <script>
-(async () => {
-  const url = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTauogsItYVqzQpB3cln8hI9BgYSuL1IrqkT8KDFfl8x9cyCMSx7mzrcs31Bju-b7ooTY9QnYJWrZnF/pub?gid=402558467&single=true&output=csv";
-  const fotos = {
-    "2026-12-18": "IMG_20261218_075525.jpg"
-  };
-  const cont = document.getElementById("lista-bitacora");
-  if (!cont) return;
-  try {
-    const txt = await (await fetch(url, { cache: "no-store" })).text();
-    const filas = txt.split(/\r?\n/).slice(1).map(l => l.split(","));
-    const items = filas.map(r => {
-      const f = (r[7] || "").replace(/"/g, "").trim();
-      const desc = (r[8] || "").replace(/"/g, "").trim();
-      const m = f.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
-      const iso = m ? `${m[3]}-${m[2].padStart(2,"0")}-${m[1].padStart(2,"0")}` : f;
-      return { f, iso, desc };
-    }).filter(x => x.desc && x.desc.toLowerCase() !== "eventos especiales");
-
-    cont.innerHTML = items.map(x => `
-      <article style="margin-bottom:14px;border:1px solid #ccc;padding:10px;border-radius:8px;">
-        <strong>${x.f}</strong>
-        ${fotos[x.iso] ? `<div><img src="${fotos[x.iso]}" style="max-width:100%;border-radius:6px;margin:6px 0;"></div>` : ""}
-        <p style="margin:0;">${x.desc}</p>
-      </article>
-    `).join("") || "Sin datos.";
-  } catch {
-    cont.textContent = "No se pudo cargar.";
-  }
-})();
-</script>
 </body>
 </html>
