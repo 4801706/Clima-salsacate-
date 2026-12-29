@@ -232,24 +232,14 @@
       </div>
     </section>
 
-    <section id="obs" class="tab">
-      <div class="card">
-        <h2>Mi Observación (PIN local en este navegador)</h2>
-        <p class="muted">PIN por defecto: <strong>1234</strong> (se guarda solo en este equipo).</p>
-        <div class="row">
-          <input id="pin-input" type="password" placeholder="PIN" style="width:120px;" />
-          <button class="action" id="btn-unlock">Desbloquear</button>
-        </div>
-        <div id="obs-panel" style="display:none; margin-top:12px;">
-          <textarea id="obs-text" rows="4" style="width:100%;" placeholder="Ej.: Actividad eléctrica al oeste, nivel Río Jaime..."></textarea>
-          <div class="row">
-            <button class="action" id="btn-save-obs">Guardar nota</button>
-            <input id="new-pin" type="password" placeholder="Nuevo PIN" style="width:120px;" />
-            <button class="action" id="btn-save-pin">Cambiar PIN</button>
-          </div>
-        </div>
-      </div>
-    </section>
+   
+        <section id="obs" class="tab">
+  <div class="card">
+    <h2>Observaciones</h2>
+    <div id="lista-bitacora">Cargando...</div>
+  </div>
+</section>
+   
   </main>
 
   <footer>Estación Meteorológica Salsacate · Conocer el clima, también es disfrutar nuestro lugar</footer>
@@ -414,5 +404,36 @@
     if (savedCsv) document.getElementById("csv-url").value = savedCsv;
     loadOpenMeteo();
   </script>
+  <script>
+(async () => {
+  const url = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTauogsItYVqzQpB3cln8hI9BgYSuL1IrqkT8KDFfl8x9cyCMSx7mzrcs31Bju-b7ooTY9QnYJWrZnF/pub?gid=402558467&single=true&output=csv";
+  const fotos = {
+    "2026-12-18": "IMG_20261218_075525.jpg"
+  };
+  const cont = document.getElementById("lista-bitacora");
+  if (!cont) return;
+  try {
+    const txt = await (await fetch(url, { cache: "no-store" })).text();
+    const filas = txt.split(/\r?\n/).slice(1).map(l => l.split(","));
+    const items = filas.map(r => {
+      const f = (r[7] || "").replace(/"/g, "").trim();
+      const desc = (r[8] || "").replace(/"/g, "").trim();
+      const m = f.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+      const iso = m ? `${m[3]}-${m[2].padStart(2,"0")}-${m[1].padStart(2,"0")}` : f;
+      return { f, iso, desc };
+    }).filter(x => x.desc && x.desc.toLowerCase() !== "eventos especiales");
+
+    cont.innerHTML = items.map(x => `
+      <article style="margin-bottom:14px;border:1px solid #ccc;padding:10px;border-radius:8px;">
+        <strong>${x.f}</strong>
+        ${fotos[x.iso] ? `<div><img src="${fotos[x.iso]}" style="max-width:100%;border-radius:6px;margin:6px 0;"></div>` : ""}
+        <p style="margin:0;">${x.desc}</p>
+      </article>
+    `).join("") || "Sin datos.";
+  } catch {
+    cont.textContent = "No se pudo cargar.";
+  }
+})();
+</script>
 </body>
 </html>
