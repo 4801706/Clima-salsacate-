@@ -164,7 +164,7 @@
         <div class="card">
           <h2>Lluvia y extremos 2026</h2>
           <div class="kv">
-            <span>Acumulado 2026</span><span id="rain-year">350 mm</span>
+            <span>Acumulado 2026</span><span id="rain-year">358 mm</span>
             <span>Máxima año</span><span class="nowrap">35 °C (13/11/2026)</span>
             <span>Mínima año</span><span class="nowrap">1 °C (12/09/2026)</span>
             <span>Día más lluvioso</span><span class="nowrap">39 mm (17/10/2026)</span>
@@ -215,10 +215,10 @@
         <p><strong>1. Open-Meteo:</strong> pronóstico automático para Salsacate (-31.32, -65.06).</p>
         <p><strong>2. Registro local / planilla:</strong> extremos y lluvias cargados desde tu archivo o CSV público.</p>
         <div class="row">
-          <input id="csv-url" type="url" placeholder="Pegá acá la URL CSV pública de tu hoja (opcional)" style="flex:1; min-width:240px;" />
+          <input id="csv-url" type="url" placeholder="Pegá acá la URL CSV pública de Base-Datos (opcional)" style="flex:1; min-width:240px;" />
           <button class="action" id="btn-csv">Cargar CSV</button>
         </div>
-        <p class="muted" id="csv-status">Sin URL externa cargada; usando datos 2026 incorporados.</p>
+        <p class="muted" id="csv-status">Sin URL externa cargada; usando CSV por defecto.</p>
       </div>
     </section>
 
@@ -229,7 +229,7 @@
           <li>Temperatura máxima: <strong>35 °C</strong> (13/11/2026)</li>
           <li>Temperatura mínima: <strong>1 °C</strong> (12/09/2026)</li>
           <li>Día de mayor lluvia: <strong>39 mm</strong> (17/10/2026)</li>
-          <li>Lluvia acumulada 2026: <strong id="archivo-rain">350 mm</strong></li>
+          <li>Lluvia acumulada 2026: <strong id="archivo-rain">358 mm</strong></li>
         </ul>
       </div>
     </section>
@@ -262,12 +262,17 @@
   <footer>Estación Meteorológica Salsacate · Conocer el clima, también es disfrutar nuestro lugar</footer>
 
   <script>
-    const MESES_2026 = [
+    const HIST_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTauogsItYVqzQpB3cln8hI9BgYSuL1IrqkT8KDFfl8x9cyCMSx7mzrcs31Bju-b7ooTY9QnYJWrZnF/pub?gid=402558467&single=true&output=csv";
+    const BASE_DATOS_CSV_URL = "";
+
+    const MESES_RESPALDO = [
       { mes: "Septiembre", min: "1 °C (12/09/2026)", max: "33 °C (27/09/2026)", mm: 27, diaMax: "18 mm · 10/09/2026" },
       { mes: "Octubre",    min: "7 °C (17/10/2026)", max: "27 °C (21/10/2026)", mm: 135, diaMax: "39 mm · 17/10/2026" },
       { mes: "Noviembre",  min: "7 °C (09/11/2026)", max: "35 °C (13/11/2026)", mm: 77, diaMax: "20 mm · 17/11/2026" },
-      { mes: "Diciembre",  min: "11 °C (03/12/2026)", max: "35 °C (23/12/2026)", mm: 111, diaMax: "37 mm · 18/12/2026" }
+      { mes: "Diciembre",  min: "11 °C (03/12/2026)", max: "35 °C (23/12/2026)", mm: 119, diaMax: "37 mm · 18/12/2026" }
     ];
+
+    const NOMBRES_MES = { 9: "Septiembre", 10: "Octubre", 11: "Noviembre", 12: "Diciembre" };
 
     const FALLBACK_DAYS = [
       { d: "Hoy", max: 28, min: 16, code: 1 },
@@ -301,6 +306,17 @@
       return String(str).replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
     }
 
+    function parseNum(val) {
+      const s = String(val ?? "").replace(",", ".").replace(/[^\d.-]/g, "").trim();
+      const n = Number(s);
+      return Number.isFinite(n) ? n : 0;
+    }
+
+    function withCacheBuster(url) {
+      const sep = url.includes("?") ? "&" : "?";
+      return `${url}${sep}_=${Date.now()}`;
+    }
+
     function wmoInfo(code) {
       if (code === 0) return { ico: "☀️", txt: "Despejado" };
       if (code <= 2) return { ico: "⛅", txt: "Algo nublado" };
@@ -317,29 +333,63 @@
       return dirs[Math.round((((Number(deg) % 360) + 360) % 360) / 45) % 8];
     }
 
-    function renderMeses() {
-      const maxMm = Math.max(...MESES_2026.map(m => m.mm), 1);
-      const totalMm = MESES_2026.reduce((acc, m) => acc + m.mm, 0);
-      const promMm = Math.round(totalMm / MESES_2026.length);
+    function renderMeses(lista = MESES_RESPALDO) {
+      const maxMm = Math.max(...lista.map(m => m.mm), 1);
+      const totalMm = Math.round(lista.reduce((acc, m) => acc + m.mm, 0) * 10) / 10;
+      const promMm = Math.round(totalMm / Math.max(lista.length, 1));
       document.getElementById("rain-year").textContent = `${totalMm} mm`;
       document.getElementById("archivo-rain").textContent = `${totalMm} mm`;
 
-      document.getElementById("tabla-meses").innerHTML = MESES_2026.map(r => {
+      document.getElementById("tabla-meses").innerHTML = lista.map(r => {
         const pct = Math.round((r.mm / maxMm) * 100);
         return `<tr>
-          <td class="nowrap"><strong>${r.mes}</strong></td>
-          <td class="nowrap">${r.min}</td>
-          <td class="nowrap">${r.max}</td>
+          <td class="nowrap"><strong>${escapeHTML(r.mes)}</strong></td>
+          <td class="nowrap">${escapeHTML(r.min)}</td>
+          <td class="nowrap">${escapeHTML(r.max)}</td>
           <td class="nowrap">${r.mm} mm<div class="bar-wrap"><div class="bar" style="width:${pct}%"></div></div></td>
-          <td class="nowrap">${r.diaMax}</td>
+          <td class="nowrap">${escapeHTML(r.diaMax)}</td>
         </tr>`;
       }).join("");
 
       document.getElementById("pie-meses").innerHTML = `<tr>
-        <td colspan="3">Total / Promedio (${MESES_2026.length} meses)</td>
+        <td colspan="3">Total / Promedio (${lista.length} meses)</td>
         <td class="nowrap">${totalMm} mm</td>
         <td class="nowrap">Prom.: ${promMm} mm/mes</td>
       </tr>`;
+    }
+
+    function calcularMesesDesdeBaseDatos(rows) {
+      const base = new Map(MESES_RESPALDO.map(m => [m.mes, { ...m, mm: 0, maxDiaMm: -1, maxDiaFecha: "" }]));
+      let filasValidas = 0;
+
+      for (const r of rows) {
+        const fecha = (r[1] || "").trim();
+        const m = fecha.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+        if (!m) continue;
+        const mesNum = Number(m[2]);
+        const anio = Number(m[3]);
+        if (anio !== 2026 || !NOMBRES_MES[mesNum]) continue;
+
+        const mm = parseNum(r[4]);
+        const entry = base.get(NOMBRES_MES[mesNum]);
+        if (!entry) continue;
+
+        filasValidas++;
+        entry.mm = Math.round((entry.mm + mm) * 10) / 10;
+        if (mm > entry.maxDiaMm) {
+          entry.maxDiaMm = mm;
+          entry.maxDiaFecha = fecha;
+        }
+      }
+
+      if (filasValidas < 5) return null;
+      return Array.from(base.values()).map(x => ({
+        mes: x.mes,
+        min: x.min,
+        max: x.max,
+        mm: x.mm,
+        diaMax: x.maxDiaMm > 0 ? `${x.maxDiaMm} mm · ${x.maxDiaFecha}` : x.diaMax
+      }));
     }
 
     function renderDays(days) {
@@ -392,6 +442,19 @@
       }
     }
 
+    async function loadLluviasDesdeCSV(url) {
+      if (!url) return;
+      try {
+        const res = await fetch(withCacheBuster(url), { cache: "no-store" });
+        if (!res.ok) throw new Error("HTTP");
+        const rows = parseCSV(await res.text());
+        const calculados = calcularMesesDesdeBaseDatos(rows);
+        if (calculados) renderMeses(calculados);
+      } catch {
+        // Mantiene MESES_RESPALDO si falla la red
+      }
+    }
+
     document.querySelectorAll("#nav button").forEach(btn => {
       btn.addEventListener("click", () => {
         document.querySelectorAll("#nav button").forEach(b => b.classList.remove("active"));
@@ -408,12 +471,17 @@
       const st = document.getElementById("csv-status");
       if (!u) return;
       try {
-        const res = await fetch(u, { cache: "no-store" });
+        const res = await fetch(withCacheBuster(u), { cache: "no-store" });
         if (!res.ok) throw new Error("HTTP");
-        const txt = await res.text();
-        const rows = parseCSV(txt);
+        const rows = parseCSV(await res.text());
         localStorage.setItem("salsacate_csv_url", u);
-        st.textContent = `CSV leído (${rows.length} filas).`;
+        const calculados = calcularMesesDesdeBaseDatos(rows);
+        if (calculados) {
+          renderMeses(calculados);
+          st.textContent = `CSV leído y lluvias actualizadas (${rows.length} filas).`;
+        } else {
+          st.textContent = `CSV leído (${rows.length} filas), sin filas diarias 2026 para sumar.`;
+        }
       } catch {
         st.textContent = "No se pudo leer el CSV (revisá que sea público o permita CORS).";
       }
@@ -449,26 +517,28 @@
     });
 
     async function loadBitacora() {
-      const url = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTauogsItYVqzQpB3cln8hI9BgYSuL1IrqkT8KDFfl8x9cyCMSx7mzrcs31Bju-b7ooTY9QnYJWrZnF/pub?gid=402558467&single=true&output=csv";
       const fotos = { "2026-12-18": "IMG_20261218_075525.jpg" };
       const cont = document.getElementById("lista-bitacora");
       if (!cont) return;
       try {
-        const res = await fetch(url, { cache: "no-store" });
+        const res = await fetch(withCacheBuster(HIST_CSV_URL), { cache: "no-store" });
         if (!res.ok) throw new Error("HTTP");
-        const filas = parseCSV(await res.text()).slice(1);
-        const items = filas.map(r => {
+        const filas = parseCSV(await res.text());
+
+        const items = filas.slice(1).map(r => {
+          const fotoCol = (r[6] || "").trim();
           const f = (r[7] || "").trim();
           const desc = (r[8] || "").trim();
           const m = f.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
           const iso = m ? `${m[3]}-${m[2].padStart(2,"0")}-${m[1].padStart(2,"0")}` : f;
-          return { f, iso, desc };
+          const foto = fotoCol || fotos[iso] || "";
+          return { f, iso, desc, foto };
         }).filter(x => x.desc && x.desc.toLowerCase() !== "eventos especiales");
 
         cont.innerHTML = items.map(x => `
           <article class="bitacora-item">
             <strong>${escapeHTML(x.f)}</strong>
-            ${fotos[x.iso] ? `<div><img src="${escapeHTML(fotos[x.iso])}" alt="Foto ${escapeHTML(x.f)}" style="max-width:100%;border-radius:6px;margin:6px 0;"></div>` : ""}
+            ${x.foto ? `<div><img src="${escapeHTML(x.foto)}" alt="Foto ${escapeHTML(x.f)}" style="max-width:100%;border-radius:6px;margin:6px 0;"></div>` : ""}
             <p style="margin:4px 0 0;">${escapeHTML(x.desc)}</p>
           </article>
         `).join("") || "Sin datos.";
@@ -479,8 +549,9 @@
 
     renderMeses();
     renderDays(FALLBACK_DAYS);
-    const savedCsv = localStorage.getItem("salsacate_csv_url");
+    const savedCsv = (localStorage.getItem("salsacate_csv_url") || "").trim();
     if (savedCsv) document.getElementById("csv-url").value = savedCsv;
+    loadLluviasDesdeCSV(savedCsv || BASE_DATOS_CSV_URL);
     loadOpenMeteo();
     loadBitacora();
   </script>
