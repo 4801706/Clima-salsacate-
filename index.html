@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -7,229 +8,811 @@
 <title>Estación Meteorológica Salsacate</title>
 <style>
 :root{--bg:#e7eff7;--card:#fff;--ink:#102033;--muted:#52677d;--accent:#15589c;--accent2:#0b3461;--gold:#f0b429;--rain:#2b7de9;--line:#d4e0ec}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:radial-gradient(circle at top,#dce9f5 0%,var(--bg) 55%);color:var(--ink)}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:radial-gradient(circle at top,#dce9f5 0%,var(--bg) 55%);color:var(--ink)}
 .hero{background:linear-gradient(135deg,#0b3461 0%,#15589c 58%,#3c82c4 100%);color:#fff;padding:20px 16px 14px;border-bottom:4px solid var(--gold)}
-.wrap{max-width:980px;margin:0 auto}.hero-top{display:flex;align-items:center;gap:12px}.hero h1{margin:0;font-size:1.6rem}.hero p{margin:3px 0 0;opacity:.92;font-size:.93rem}
-.nav{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}.nav button{border:0;background:rgba(255,255,255,.16);color:#fff;padding:8px 12px;border-radius:999px;cursor:pointer;font-weight:600;font-size:.86rem}.nav button.active{background:#fff;color:var(--accent2)}
-main{padding:16px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin-bottom:12px}
+.wrap{max-width:980px;margin:0 auto}
+.hero-top{display:flex;align-items:center;gap:12px}
+.hero h1{margin:0;font-size:1.6rem}
+.hero p{margin:3px 0 0;opacity:.92;font-size:.93rem}
+.nav{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.nav button{border:0;background:rgba(255,255,255,.16);color:#fff;padding:8px 12px;border-radius:999px;cursor:pointer;font-weight:600;font-size:.86rem}
+.nav button.active{background:#fff;color:var(--accent2)}
+main{padding:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin-bottom:12px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px;box-shadow:0 4px 14px rgba(11,52,97,.05);margin-bottom:12px}
-.card h2,.card h3{margin:0 0 10px;font-size:1.05rem;color:var(--accent2)}.now-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.temp-big{font-size:2.65rem;font-weight:800;line-height:1}.muted{color:var(--muted);font-size:.88rem}.pill{display:inline-block;background:#e6f0fa;color:var(--accent2);padding:4px 10px;border-radius:999px;font-size:.78rem;font-weight:700;margin-top:8px}
-.kv{display:grid;grid-template-columns:1fr auto;gap:6px 12px;font-size:.92rem}.kv span:nth-child(even){font-weight:700;text-align:right}.table-wrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-size:.88rem}th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left}th{color:var(--accent2);background:#f4f8fc;white-space:nowrap}.nowrap{white-space:nowrap}tfoot td{font-weight:700;background:#f4f8fc}
-.bar-wrap{width:96px;background:#e6eff8;border-radius:999px;overflow:hidden;height:8px;margin-top:4px}.bar{height:100%;background:linear-gradient(90deg,#56a3f5,var(--rain))}
-.forecast-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(122px,1fr));gap:9px}.day-box{border:1px solid var(--line);border-radius:12px;padding:11px 8px;text-align:center;background:linear-gradient(180deg,#fff 0%,#f4f8fd 100%)}.day-box .ico{font-size:1.5rem;margin:4px 0}
-.tab{display:none}.tab.active{display:block}input,textarea,button.action{font:inherit;border-radius:9px;border:1px solid var(--line);padding:8px 11px}button.action{background:var(--accent);color:#fff;border:0;font-weight:600;cursor:pointer}.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;align-items:center}
-.event-item{margin-bottom:12px;border:1px solid var(--line);padding:12px;border-radius:10px;background:#fafcff}.event-item img{display:block;max-width:100%;max-height:520px;object-fit:contain;border-radius:7px;margin:8px auto}.event-item p{margin:5px 0 0;white-space:pre-wrap;line-height:1.45}
-.status{padding:9px 11px;border-radius:9px;background:#f4f8fc;color:var(--muted);font-size:.88rem}.year-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:8px}.year-box{border:1px solid var(--line);border-radius:10px;padding:10px;background:#fafcff}.year-box strong{display:block;color:var(--accent2);font-size:1.05rem}
+.card h2,.card h3{margin:0 0 10px;font-size:1.05rem;color:var(--accent2)}
+.now-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.temp-big{font-size:2.65rem;font-weight:800;line-height:1}
+.muted{color:var(--muted);font-size:.88rem}
+.pill{display:inline-block;background:#e6f0fa;color:var(--accent2);padding:4px 10px;border-radius:999px;font-size:.78rem;font-weight:700;margin-top:8px}
+.kv{display:grid;grid-template-columns:1fr auto;gap:6px 12px;font-size:.92rem}
+.kv span:nth-child(even){font-weight:700;text-align:right}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.88rem}
+th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left}
+th{color:var(--accent2);background:#f4f8fc;white-space:nowrap}
+.nowrap{white-space:nowrap}
+tfoot td{font-weight:700;background:#f4f8fc}
+.bar-wrap{width:96px;background:#e6eff8;border-radius:999px;overflow:hidden;height:8px;margin-top:4px}
+.bar{height:100%;background:linear-gradient(90deg,#56a3f5,var(--rain))}
+.forecast-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(122px,1fr));gap:9px}
+.day-box{border:1px solid var(--line);border-radius:12px;padding:11px 8px;text-align:center;background:linear-gradient(180deg,#fff 0%,#f4f8fd 100%)}
+.day-box .ico{font-size:1.5rem;margin:4px 0}
+.tab{display:none}
+.tab.active{display:block}
+input,textarea,button.action{font:inherit;border-radius:9px;border:1px solid var(--line);padding:8px 11px}
+button.action{background:var(--accent);color:#fff;border:0;font-weight:600;cursor:pointer}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;align-items:center}
+.event-item{margin-bottom:12px;border:1px solid var(--line);padding:12px;border-radius:10px;background:#fafcff}
+.event-item img{display:block;max-width:100%;max-height:520px;object-fit:contain;border-radius:7px;margin:8px auto}
+.event-item p{margin:5px 0 0;white-space:pre-wrap;line-height:1.45}
+.status{padding:9px 11px;border-radius:9px;background:#f4f8fc;color:var(--muted);font-size:.88rem}
+.year-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:8px}
+.year-box{border:1px solid var(--line);border-radius:10px;padding:10px;background:#fafcff}
+.year-box strong{display:block;color:var(--accent2);font-size:1.05rem}
 footer{text-align:center;color:var(--muted);font-size:.84rem;padding:18px 12px 28px}
-@media(max-width:520px){.hero h1{font-size:1.3rem}.nav button{font-size:.8rem;padding:7px 10px}.temp-big{font-size:2.25rem}}
+@media(max-width:520px){
+ .hero h1{font-size:1.3rem}
+ .nav button{font-size:.8rem;padding:7px 10px}
+ .temp-big{font-size:2.25rem}
+}
 </style>
 </head>
 <body>
-<header class="hero"><div class="wrap">
- <div class="hero-top"><div id="hero-ico" style="font-size:2rem">⛅</div><div><h1>Estación Meteorológica Salsacate</h1><p>Salsacate · Departamento Pocho · Córdoba (~929 m s. n. m.)</p></div></div>
+
+<header class="hero">
+<div class="wrap">
+ <div class="hero-top">
+  <div id="hero-ico" style="font-size:2rem">⛅</div>
+  <div>
+   <h1>Estación Meteorológica Salsacate</h1>
+   <p>Salsacate · Departamento Pocho · Córdoba (~929 m s. n. m.)</p>
+  </div>
+ </div>
  <nav class="nav" id="nav">
-  <button class="active" data-tab="inicio">Inicio</button><button data-tab="pronostico">Pronóstico</button><button data-tab="lluvias">Lluvias y Temp.</button><button data-tab="fuentes">Comparación</button><button data-tab="archivo">Archivo</button><button data-tab="eventos">Eventos especiales</button>
+  <button class="active" data-tab="inicio">Inicio</button>
+  <button data-tab="pronostico">Pronóstico</button>
+  <button data-tab="lluvias">Lluvias y Temp.</button>
+  <button data-tab="fuentes">Comparación</button>
+  <button data-tab="archivo">Archivo</button>
+  <button data-tab="eventos">Eventos especiales</button>
  </nav>
-</div></header>
+</div>
+</header>
+
 <main class="wrap">
+
 <section id="inicio" class="tab active">
  <div class="grid">
-  <div class="card"><h2>Estado actual</h2><div class="now-row"><div><div class="temp-big" id="cur-temp">— °C</div><div class="muted" id="cur-feels">Esperando datos…</div></div><div id="cur-ico" style="font-size:2.6rem">⛅</div></div><div class="pill" id="cur-source">Consultando Open-Meteo</div></div>
-  <div class="card"><h2>Variables</h2><div class="kv"><span>Humedad</span><span id="cur-hum">—</span><span>Presión</span><span id="cur-pres">—</span><span>Viento</span><span id="cur-wind">—</span><span>Actualizado</span><span id="cur-time">—</span></div></div>
-  <div class="card"><h2>Extremos del año</h2><div class="kv"><span>Año consultado</span><span id="summary-year">—</span><span>Máxima anual</span><span id="summary-max">—</span><span>Mínima anual</span><span id="summary-min">—</span><span>Día más lluvioso</span><span id="summary-rain-day">—</span><span>Lluvia acumulada</span><span id="summary-rain-total">—</span></div></div>
+  <div class="card">
+   <h2>Estado actual</h2>
+   <div class="now-row">
+    <div>
+     <div class="temp-big" id="cur-temp">— °C</div>
+     <div class="muted" id="cur-feels">Esperando datos…</div>
+    </div>
+    <div id="cur-ico" style="font-size:2.6rem">⛅</div>
+   </div>
+   <div class="pill" id="cur-source">Consultando Open-Meteo</div>
+  </div>
+
+  <div class="card">
+   <h2>Variables</h2>
+   <div class="kv">
+    <span>Humedad</span><span id="cur-hum">—</span>
+    <span>Presión</span><span id="cur-pres">—</span>
+    <span>Viento</span><span id="cur-wind">—</span>
+    <span>Actualizado</span><span id="cur-time">—</span>
+   </div>
+  </div>
+
+  <div class="card">
+   <h2>Extremos del año</h2>
+   <div class="kv">
+    <span>Año consultado</span><span id="summary-year">—</span>
+    <span>Máxima anual</span><span id="summary-max">—</span>
+    <span>Mínima anual</span><span id="summary-min">—</span>
+    <span>Día más lluvioso</span><span id="summary-rain-day">—</span>
+    <span>Lluvia acumulada</span><span id="summary-rain-total">—</span>
+   </div>
+  </div>
  </div>
- <div class="card"><h3>Pronóstico estimado próximos días</h3><div class="forecast-row" id="forecast-strip"></div></div>
- <div class="card"><h3>Lluvia acumulada por año</h3><div id="rain-years" class="year-list">Cargando datos…</div></div>
+
+ <div class="card">
+  <h3>Pronóstico estimado próximos días</h3>
+  <div class="forecast-row" id="forecast-strip"></div>
+ </div>
+
+ <div class="card">
+  <h3>Lluvia acumulada por año</h3>
+  <div id="rain-years" class="year-list">Cargando datos…</div>
+ </div>
 </section>
-<section id="pronostico" class="tab"><div class="card"><h2>Pronóstico extendido (Open-Meteo)</h2><div class="row"><button class="action" id="btn-refresh">Actualizar pronóstico</button><span class="muted" id="forecast-status"></span></div><div class="forecast-row" id="forecast-full" style="margin-top:12px"></div></div></section>
-<section id="lluvias" class="tab"><div class="card"><h2>Lluvias y temperaturas mensuales</h2><p class="muted" id="monthly-year-label">Datos publicados en Histórico Público.</p><div class="table-wrap"><table><thead><tr><th>Mes</th><th>Mínima</th><th>Máxima</th><th>Lluvia</th><th>Día + lluvia</th></tr></thead><tbody id="tabla-meses"></tbody><tfoot id="pie-meses"></tfoot></table></div></div></section>
-<section id="fuentes" class="tab"><div class="card"><h2>Comparación de fuentes</h2><p><strong>Open-Meteo:</strong> estado actual y pronóstico automático para Salsacate (-31.32, -65.06).</p><p><strong>Histórico Público:</strong> extremos, lluvias mensuales y anuales, eventos y referencias de fotografías.</p><div class="row"><button class="action" id="btn-data-refresh">Actualizar datos históricos</button><span id="data-status" class="muted">Consultando Histórico Público…</span></div><p class="muted">La aplicación utiliza una única planilla pública para los datos históricos. GitHub se utiliza únicamente para alojar las fotografías.</p></div></section>
-<section id="archivo" class="tab"><div class="card"><h2>Archivo meteorológico por año</h2><label for="year-select">Año:</label> <select id="year-select"></select><div class="kv" style="margin-top:12px"><span>Temperatura máxima</span><span id="archive-max">—</span><span>Temperatura mínima</span><span id="archive-min">—</span><span>Día de mayor lluvia</span><span id="archive-rain-day">—</span><span>Lluvia acumulada</span><span id="archive-rain-total">—</span></div></div><div class="card"><h3>Acumulado por año</h3><div id="archive-years" class="year-list"></div></div></section>
-<section id="eventos" class="tab"><div class="card"><h2>Eventos especiales de Salsacate</h2><p class="muted">Registro histórico con fecha, descripción y fotografías.</p><div id="lista-eventos" class="status">Cargando eventos…</div></div></section>
+
+<section id="pronostico" class="tab">
+ <div class="card">
+  <h2>Pronóstico extendido (Open-Meteo)</h2>
+  <div class="row">
+   <button class="action" id="btn-refresh">Actualizar pronóstico</button>
+   <span class="muted" id="forecast-status"></span>
+  </div>
+  <div class="forecast-row" id="forecast-full" style="margin-top:12px"></div>
+ </div>
+</section>
+
+<section id="lluvias" class="tab">
+ <div class="card">
+  <h2>Lluvias y temperaturas mensuales</h2>
+  <p class="muted" id="monthly-year-label">Datos publicados en Histórico Público.</p>
+  <div class="table-wrap">
+   <table>
+    <thead>
+     <tr>
+      <th>Mes</th><th>Mínima</th><th>Máxima</th><th>Lluvia</th><th>Día + lluvia</th>
+     </tr>
+    </thead>
+    <tbody id="tabla-meses"></tbody>
+    <tfoot id="pie-meses"></tfoot>
+   </table>
+  </div>
+ </div>
+</section>
+
+<section id="fuentes" class="tab">
+ <div class="card">
+  <h2>Comparación de fuentes</h2>
+  <p><strong>Open-Meteo:</strong> estado actual y pronóstico automático para Salsacate (-31.32, -65.06).</p>
+  <p><strong>Histórico Público:</strong> extremos, lluvias mensuales y anuales, eventos y referencias de fotografías.</p>
+  <div class="row">
+   <button class="action" id="btn-data-refresh">Actualizar datos históricos</button>
+   <span id="data-status" class="muted">Consultando Histórico Público…</span>
+  </div>
+  <p class="muted">La aplicación utiliza una única planilla pública para los datos históricos. GitHub se utiliza únicamente para alojar las fotografías.</p>
+ </div>
+</section>
+
+<section id="archivo" class="tab">
+ <div class="card">
+  <h2>Archivo meteorológico por año</h2>
+  <label for="year-select">Año:</label>
+  <select id="year-select"></select>
+  <div class="kv" style="margin-top:12px">
+   <span>Temperatura máxima</span><span id="archive-max">—</span>
+   <span>Temperatura mínima</span><span id="archive-min">—</span>
+   <span>Día de mayor lluvia</span><span id="archive-rain-day">—</span>
+   <span>Lluvia acumulada</span><span id="archive-rain-total">—</span>
+  </div>
+ </div>
+ <div class="card">
+  <h3>Acumulado por año</h3>
+  <div id="archive-years" class="year-list"></div>
+ </div>
+</section>
+
+<section id="eventos" class="tab">
+ <div class="card">
+  <h2>Eventos especiales de Salsacate</h2>
+  <p class="muted">Registro histórico con fecha, descripción y fotografías.</p>
+  <div id="lista-eventos" class="status">Cargando eventos…</div>
+ </div>
+</section>
+
 </main>
+
 <footer>Estación Meteorológica Salsacate · Conocer el clima, también es disfrutar nuestro lugar</footer>
+
 <script>
 "use strict";
 
 /* Fuente única de datos históricos: pestaña Histórico Público publicada como CSV. */
 const HIST_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTauogsItYVqzQpB3cln8hI9BgYSuL1IrqkT8KDFfl8x9cyCMSx7mzrcs31Bju-b7ooTY9QnYJWrZnF/pub?gid=402558467&single=true&output=csv";
+
 /* Repositorio de fotografías. La rama principal se supone main; verificar si el repositorio usa otra rama. */
 const GITHUB_RAW_BASE = "https://raw.githubusercontent.com/4801706/Clima-salsacate-sera/main/";
 
 const MESES = ["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
+
 const FALLBACK_DAYS = [
- {d:"Hoy",max:28,min:16,code:1},{d:"Mañana",max:30,min:17,code:0},
- {d:"En 2 días",max:27,min:18,code:2},{d:"En 3 días",max:29,min:17,code:3},{d:"En 4 días",max:30,min:17,code:61}
+ {d:"Hoy",max:28,min:16,code:1},
+ {d:"Mañana",max:30,min:17,code:0},
+ {d:"En 2 días",max:27,min:18,code:2},
+ {d:"En 3 días",max:29,min:17,code:3},
+ {d:"En 4 días",max:30,min:17,code:61}
 ];
-let historical = {events:[],monthly:{},annual:{},years:[],summaryYear:null,summary:{max:"—",min:"—",rainDay:"—"}};
+
+let historical = {
+ events:[],
+ monthly:{},
+ annual:{},
+ years:[],
+ summaryYear:null,
+ summary:{max:"—",min:"—",rainDay:"—"}
+};
+
 let selectedYear = new Date().getFullYear();
 
 function parseCSV(text){
- const rows=[];let row=[],cur="",quoted=false;
- for(let i=0;i<text.length;i++){const ch=text[i],next=text[i+1];
-  if(ch==='"'&&quoted&&next==='"'){cur+='"';i++;continue}
-  if(ch==='"'){quoted=!quoted;continue}
-  if(ch===","&&!quoted){row.push(cur);cur="";continue}
-  if((ch==="\n"||ch==="\r")&&!quoted){if(ch==="\r"&&next==="\n")i++;row.push(cur);if(row.some(v=>v.trim()!==""))rows.push(row);row=[];cur="";continue}
+ const rows=[];
+ let row=[],cur="",quoted=false;
+
+ for(let i=0;i<text.length;i++){
+  const ch=text[i],next=text[i+1];
+
+  if(ch==='"'&&quoted&&next==='"'){
+   cur+='"';i++;continue;
+  }
+
+  if(ch==='"'){
+   quoted=!quoted;continue;
+  }
+
+  if(ch===","&&!quoted){
+   row.push(cur);cur="";continue;
+  }
+
+  if((ch==="\n"||ch==="\r")&&!quoted){
+   if(ch==="\r"&&next==="\n")i++;
+   row.push(cur);
+   if(row.some(v=>v.trim()!==""))rows.push(row);
+   row=[];cur="";continue;
+  }
+
   cur+=ch;
  }
- if(cur!==""||row.length){row.push(cur);if(row.some(v=>v.trim()!==""))rows.push(row)}
+
+ if(cur!==""||row.length){
+  row.push(cur);
+  if(row.some(v=>v.trim()!==""))rows.push(row);
+ }
+
  return rows;
 }
-function norm(s){return String(s??"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/\s+/g," ").trim()}
-function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function numberFrom(s){const m=String(s??"").replace(/\./g,"").replace(",",".").match(/-?\d+(?:\.\d+)?/);return m?Number(m[0]):null}
+
+function norm(s){
+ return String(s??"")
+  .normalize("NFD")
+  .replace(/[\u0300-\u036f]/g,"")
+  .toLowerCase()
+  .replace(/\s+/g," ")
+  .trim();
+}
+
+function esc(s){
+ return String(s??"").replace(/[&<>"']/g,c=>({
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
+ }[c]));
+}
+
+function numberFrom(s){
+ const m=String(s??"")
+  .replace(/\./g,"")
+  .replace(",",".")
+  .match(/-?\d+(?:\.\d+)?/);
+ return m?Number(m[0]):null;
+}
+
 function parseDate(s){
- const v=String(s??"").trim();let m=v.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})$/);
- if(m){const d=+m[1],mo=+m[2],y=+m[3];if(mo>=1&&mo<=12&&d>=1&&d<=31)return {d,mo,y,iso:`${y}-${String(mo).padStart(2,"0")}-${String(d).padStart(2,"0")}`,display:`${String(d).padStart(2,"0")}/${String(mo).padStart(2,"0")}/${y}`}}
+ const v=String(s??"").trim();
+ let m=v.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})$/);
+
+ if(m){
+  const d=+m[1],mo=+m[2],y=+m[3];
+  if(mo>=1&&mo<=12&&d>=1&&d<=31){
+   return {
+    d,mo,y,
+    iso:`${y}-${String(mo).padStart(2,"0")}-${String(d).padStart(2,"0")}`,
+    display:`${String(d).padStart(2,"0")}/${String(mo).padStart(2,"0")}/${y}`
+   };
+  }
+ }
+
  m=v.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
- if(m){const y=+m[1],mo=+m[2],d=+m[3];if(mo>=1&&mo<=12&&d>=1&&d<=31)return {d,mo,y,iso:`${y}-${String(mo).padStart(2,"0")}-${String(d).padStart(2,"0")}`,display:`${String(d).padStart(2,"0")}/${String(mo).padStart(2,"0")}/${y}`}}
+
+ if(m){
+  const y=+m[1],mo=+m[2],d=+m[3];
+  if(mo>=1&&mo<=12&&d>=1&&d<=31){
+   return {
+    d,mo,y,
+    iso:`${y}-${String(mo).padStart(2,"0")}-${String(d).padStart(2,"0")}`,
+    display:`${String(d).padStart(2,"0")}/${String(mo).padStart(2,"0")}/${y}`
+   };
+  }
+ }
+
  return null;
 }
+
 function githubPhoto(name){
- let p=String(name??"").trim();if(!p)return "";
+ let p=String(name??"").trim();
+ if(!p)return "";
+
  if(/^https?:\/\//i.test(p))return p;
+
  p=p.replace(/\\/g,"/").replace(/^\/+/,"");
+
  return GITHUB_RAW_BASE+p.split("/").map(part=>encodeURIComponent(part)).join("/");
 }
-function wmoInfo(code){if(code===0)return{ico:"☀️",txt:"Despejado"};if(code<=2)return{ico:"⛅",txt:"Algo nublado"};if(code===3)return{ico:"☁️",txt:"Nublado"};if(code>=51&&code<=67)return{ico:"🌧️",txt:"Lluvia"};if(code>=80&&code<=82)return{ico:"🌦️",txt:"Chaparrones"};if(code>=95)return{ico:"⛈️",txt:"Tormenta"};return{ico:"🌤️",txt:"Variable"}}
-function degToCard(deg){const dirs=["N","NE","E","SE","S","SO","O","NO"];return Number.isFinite(Number(deg))?dirs[Math.round((((Number(deg)%360)+360)%360)/45)%8]:""}
-function cacheUrl(url){return url+(url.includes("?")?"&":"?")+"_="+Date.now()}
 
-/* Busca las tablas por sus encabezados, no por una posición fija de fila.
-   Esto permite agregar años y meses sin cambiar el HTML. */
+function wmoInfo(code){
+ if(code===0)return{ico:"☀️",txt:"Despejado"};
+ if(code<=2)return{ico:"⛅",txt:"Algo nublado"};
+ if(code===3)return{ico:"☁️",txt:"Nublado"};
+ if(code>=51&&code<=67)return{ico:"🌧️",txt:"Lluvia"};
+ if(code>=80&&code<=82)return{ico:"🌦️",txt:"Chaparrones"};
+ if(code>=95)return{ico:"⛈️",txt:"Tormenta"};
+ return{ico:"🌤️",txt:"Variable"};
+}
+
+function degToCard(deg){
+ const dirs=["N","NE","E","SE","S","SO","O","NO"];
+ return Number.isFinite(Number(deg))
+  ?dirs[Math.round((((Number(deg)%360)+360)%360)/45)%8]
+  :"";
+}
+
+function cacheUrl(url){
+ return url+(url.includes("?")?"&":"?")+"_="+Date.now();
+}
+
+/* Lee la estructura real de Histórico Público:
+   A:E = resumen mensual;
+   F:G = año y lluvia acumulada;
+   H:J = foto, fecha y descripción de eventos. */
 function readHistorical(rows){
- const out={events:[],monthly:{},annual:{},years:[],summaryYear:null,summary:{max:"—",min:"—",rainDay:"—"}};
+
+ const out={
+  events:[],
+  monthly:{},
+  annual:{},
+  years:[],
+  summaryYear:null,
+  summary:{max:"—",min:"—",rainDay:"—"}
+ };
+
  if(!rows.length)return out;
- // Resumen anual destacado: admite tanto etiquetas con valor a la derecha como etiquetas encima del valor.
- const readLabelValue=(aliases)=>{
-  for(let i=0;i<rows.length;i++)for(let j=0;j<rows[i].length;j++){
-   const cell=norm(rows[i][j]);
-   if(aliases.includes(cell)){
-    const right=String(rows[i][j+1]??"").trim();
-    if(right)return right;
-    for(let k=i+1;k<Math.min(rows.length,i+3);k++){
-     const below=String(rows[k][j]??"").trim();
-     if(below)return below;
-    }
+
+ /* Resumen mensual: columnas A:E. */
+ for(const r of rows){
+  const name=String(r[0]??"").trim();
+  const idx=MESES.findIndex(m=>norm(m)===norm(name));
+
+  if(idx<0)continue;
+
+  const mn=String(r[1]??"").trim();
+  const mx=String(r[2]??"").trim();
+  const rain=numberFrom(r[3]);
+  const day=String(r[4]??"").trim();
+
+  out.monthly[idx+1]={
+   month:MESES[idx],
+   min:mn||"—",
+   max:mx||"—",
+   rain:rain??0,
+   day:day||"—"
+  };
+ }
+
+ /* Acumulado anual: F contiene el año y G los milímetros. */
+ for(const r of rows){
+  const yearText=String(r[5]??"").trim();
+
+  if(/^(19|20)\d{2}$/.test(yearText)){
+   const amount=numberFrom(r[6]);
+
+   if(amount!==null){
+    out.annual[Number(yearText)]=amount;
    }
   }
-  return "";
- };
- out.summary.max=readLabelValue(["temperatura maxima"])||"—";
- out.summary.min=readLabelValue(["temperatura minima"])||"—";
- out.summary.rainDay=readLabelValue(["dia lluvia mas ano","dia mas lluvioso","dia lluvia maximo"])||"—";
- const yearText=readLabelValue(["ano"]);
- if(/^(19|20)\\d{2}$/.test(yearText))out.summaryYear=Number(yearText);
- // Eventos: el diseño confirmado del Histórico Público usa G=foto, H=fecha, I=descripción.
- for(const r of rows){
-  const f=(r[7]||"").trim(),desc=(r[8]||"").trim(),photo=(r[6]||"").trim(),dt=parseDate(f);
-  if(dt&&desc&&norm(desc)!=="eventos especiales")out.events.push({date:dt,desc,photo});
  }
- // Respaldo flexible: localizar filas con fecha + descripción + nombre de archivo en cualquier columna.
- if(!out.events.length){
-  for(const r of rows){const dateCell=r.find(v=>parseDate(v));if(!dateCell)continue;const dt=parseDate(dateCell);const dateIdx=r.indexOf(dateCell);
-   const desc=[...r].reverse().find(v=>String(v).trim()&&v!==dateCell&& !/\.(jpg|jpeg|png|webp)$/i.test(String(v).trim()));
-   const photo=r.find(v=>/\.(jpg|jpeg|png|webp)$/i.test(String(v).trim()));
-   if(dt&&desc&&norm(desc)!=="eventos especiales")out.events.push({date:dt,desc:String(desc).trim(),photo:String(photo||"").trim()});
-  }
- }
- const seen=new Set();out.events=out.events.filter(e=>{const k=e.date.iso+"|"+e.desc;if(seen.has(k))return false;seen.add(k);return true}).sort((a,b)=>b.date.iso.localeCompare(a.date.iso));
 
- // Tabla mensual: encontrar encabezado que contenga "Meses" y leer las columnas vecinas.
- let monthHeader=-1,monthRow=-1,cols={month:-1,min:-1,max:-1,rain:-1,day:-1};
- for(let i=0;i<rows.length;i++){const rr=rows[i].map(norm);const mi=rr.findIndex(x=>x==="meses"||x==="mes");if(mi>=0){monthHeader=i;monthRow=i;cols.month=mi;
-   for(let j=0;j<rr.length;j++){if(rr[j].includes("minima"))cols.min=j;if(rr[j].includes("maxima"))cols.max=j;if(rr[j].includes("lluvia del mes")||rr[j]==="lluvia")cols.rain=j;if(rr[j].includes("dia")&&rr[j].includes("lluvia"))cols.day=j}
-   break;
- }}
- if(monthHeader>=0){
-  for(let i=monthHeader+1;i<rows.length;i++){const r=rows[i],name=String(r[cols.month]||"").trim();const idx=MESES.findIndex(m=>norm(m)===norm(name));if(idx<0){if(name&&/lluvia acumulada por ano/i.test(name))break;continue}
-   const mn=cols.min>=0?String(r[cols.min]||"").trim():"";const mx=cols.max>=0?String(r[cols.max]||"").trim():"";const rain=cols.rain>=0?numberFrom(r[cols.rain]):null;const day=cols.day>=0?String(r[cols.day]||"").trim():"";
-   out.monthly[idx+1]={month:MESES[idx],min:mn||"—",max:mx||"—",rain:rain??0,day:day||"—"};
+ /* Eventos: H=foto, I=fecha, J=descripción. */
+ for(const r of rows){
+  const photo=String(r[7]??"").trim();
+  const dt=parseDate(r[8]);
+  const desc=String(r[9]??"").trim();
+
+  if(dt&&desc&&norm(desc)!=="eventos especiales"){
+   out.events.push({date:dt,desc,photo});
   }
  }
- // Acumulado por año: localizar rótulo y leer filas siguientes (año, milímetros).
- let annualStart=-1;
- for(let i=0;i<rows.length;i++)if(rows[i].some(c=>norm(c).includes("lluvia acumulada por ano"))){annualStart=i;break}
- if(annualStart>=0){
-  for(let i=annualStart+1;i<rows.length;i++){const r=rows[i];const yearCell=r.find(v=>/^(19|20)\d{2}$/.test(String(v).trim()));if(!yearCell){if(i>annualStart+1&&r.every(v=>!String(v).trim()))break;continue}
-   const year=Number(yearCell);const valCell=r.find(v=>v!==yearCell&&numberFrom(v)!==null);out.annual[year]=valCell!==undefined?numberFrom(valCell):0;
+
+ /* Respaldo si alguna fila de evento estuviera desplazada. */
+ if(!out.events.length){
+  for(const r of rows){
+   const dateCell=r.find(v=>parseDate(v));
+   if(!dateCell)continue;
+
+   const dt=parseDate(dateCell);
+
+   const desc=[...r].reverse().find(v=>
+    String(v??"").trim()&&
+    !parseDate(v)&&
+    !/\.(jpg|jpeg|png|webp)$/i.test(String(v).trim())
+   );
+
+   const photo=r.find(v=>
+    /\.(jpg|jpeg|png|webp)$/i.test(String(v).trim())
+   );
+
+   if(dt&&desc&&norm(desc)!=="eventos especiales"){
+    out.events.push({
+     date:dt,
+     desc:String(desc).trim(),
+     photo:String(photo||"").trim()
+    });
+   }
   }
  }
- // Si los años anuales no se reconocieron, inferir años de fechas disponibles.
- const allYears=new Set([...Object.keys(out.annual).map(Number),...out.events.map(e=>e.date.y),...Object.keys(out.monthly).length?[new Date().getFullYear()]:[]]);
- out.years=[...allYears].filter(Number.isFinite).sort((a,b)=>a-b);
+
+ const seen=new Set();
+
+ out.events=out.events
+  .filter(e=>{
+   const k=e.date.iso+"|"+e.desc;
+   if(seen.has(k))return false;
+   seen.add(k);
+   return true;
+  })
+  .sort((a,b)=>b.date.iso.localeCompare(a.date.iso));
+
+ /* Determinar el año desde las fechas de los registros mensuales y los acumulados. */
+ const monthYears=[];
+
+ for(const m of Object.values(out.monthly)){
+  for(const value of [m.min,m.max,m.day]){
+   const match=String(value).match(/(19|20)\d{2}/);
+   if(match)monthYears.push(Number(match[0]));
+  }
+ }
+
+ const allYears=new Set([
+  ...Object.keys(out.annual).map(Number),
+  ...out.events.map(e=>e.date.y),
+  ...monthYears
+ ]);
+
+ out.years=[...allYears]
+  .filter(Number.isFinite)
+  .sort((a,b)=>a-b);
+
+ out.summaryYear=monthYears.length
+  ?Math.max(...monthYears)
+  :(out.years.length?out.years[out.years.length-1]:null);
+
+ /* Calcular extremos con los datos mensuales publicados. */
+ const parseMetric=value=>{
+  const m=String(value??"").match(/-?\d+(?:[.,]\d+)?/);
+  return m?Number(m[0].replace(",",".")):null;
+ };
+
+ const mins=Object.values(out.monthly)
+  .map(m=>({value:parseMetric(m.min),text:m.min}))
+  .filter(x=>x.value!==null);
+
+ const maxs=Object.values(out.monthly)
+  .map(m=>({value:parseMetric(m.max),text:m.max}))
+  .filter(x=>x.value!==null);
+
+ const rainy=Object.values(out.monthly)
+  .map(m=>({value:parseMetric(m.day),text:m.day}))
+  .filter(x=>x.value!==null);
+
+ if(mins.length){
+  out.summary.min=mins.reduce((a,b)=>b.value<a.value?b:a).text;
+ }
+
+ if(maxs.length){
+  out.summary.max=maxs.reduce((a,b)=>b.value>a.value?b:a).text;
+ }
+
+ if(rainy.length){
+  out.summary.rainDay=rainy.reduce((a,b)=>b.value>a.value?b:a).text;
+ }
+
  return out;
 }
-function findAnnualExtreme(rows,year,label){
- const wanted=norm(label);
- for(let i=0;i<rows.length;i++){const r=rows[i].map(v=>String(v??"").trim());const ix=r.findIndex(v=>norm(v)===wanted);if(ix>=0){
-  // El valor suele estar en la celda inmediata siguiente o debajo del rótulo.
-  for(let j=ix+1;j<r.length;j++)if(r[j])return r[j];
-  for(let k=i+1;k<Math.min(rows.length,i+3);k++)for(const v of rows[k])if(String(v).trim())return String(v).trim();
- }}
- return "—";
-}
+
 function getYearExtreme(label,year){
- // Histórico Público publica un único bloque de extremos destacados; no atribuirlo a otros años.
+ /* No atribuir los extremos publicados a otros años. */
  if(Number(year)!==Number(historical.summaryYear))return "—";
+
  const n=norm(label);
+
  if(n==="temperatura maxima")return historical.summary.max;
  if(n==="temperatura minima")return historical.summary.min;
+
  return historical.summary.rainDay;
 }
+
 function renderMonthly(year){
- const tbody=document.getElementById("tabla-meses"),foot=document.getElementById("pie-meses");
+ const tbody=document.getElementById("tabla-meses");
+ const foot=document.getElementById("pie-meses");
  const entries=Object.values(historical.monthly);
- document.getElementById("monthly-year-label").textContent=`Resumen mensual publicado · ${year}.`;
- if(!entries.length || Number(year)!==Number(historical.summaryYear)){tbody.innerHTML='<tr><td colspan="5">Todavía no hay un resumen mensual publicado para este año.</td></tr>';foot.innerHTML="";return}
- const total=entries.reduce((s,m)=>s+(Number(m.rain)||0),0),max=Math.max(1,...entries.map(m=>Number(m.rain)||0));
- tbody.innerHTML=entries.map(m=>`<tr><td class="nowrap"><strong>${esc(m.month)}</strong></td><td class="nowrap">${esc(m.min)}</td><td class="nowrap">${esc(m.max)}</td><td class="nowrap">${Number(m.rain)||0} mm<div class="bar-wrap"><div class="bar" style="width:${Math.round((m.rain/max)*100)}%"></div></div></td><td class="nowrap">${esc(m.day)}</td></tr>`).join("");
- foot.innerHTML=`<tr><td colspan="3">Total (${entries.length} meses)</td><td>${Math.round(total*10)/10} mm</td><td>Acumulado mensual</td></tr>`;
+
+ document.getElementById("monthly-year-label").textContent=
+  `Resumen mensual publicado · ${year}.`;
+
+ if(!entries.length||Number(year)!==Number(historical.summaryYear)){
+  tbody.innerHTML='<tr><td colspan="5">Todavía no hay un resumen mensual publicado para este año.</td></tr>';
+  foot.innerHTML="";
+  return;
+ }
+
+ const total=entries.reduce((s,m)=>s+(Number(m.rain)||0),0);
+ const max=Math.max(1,...entries.map(m=>Number(m.rain)||0));
+
+ tbody.innerHTML=entries.map(m=>`
+  <tr>
+   <td class="nowrap"><strong>${esc(m.month)}</strong></td>
+   <td class="nowrap">${esc(m.min)}</td>
+   <td class="nowrap">${esc(m.max)}</td>
+   <td class="nowrap">
+    ${Number(m.rain)||0} mm
+    <div class="bar-wrap">
+     <div class="bar" style="width:${Math.round((m.rain/max)*100)}%"></div>
+    </div>
+   </td>
+   <td class="nowrap">${esc(m.day)}</td>
+  </tr>
+ `).join("");
+
+ foot.innerHTML=`
+  <tr>
+   <td colspan="3">Total (${entries.length} meses)</td>
+   <td>${Math.round(total*10)/10} mm</td>
+   <td>Acumulado mensual</td>
+  </tr>
+ `;
 }
+
 function renderYears(){
- const html=historical.years.map(y=>`<div class="year-box"><strong>${y}</strong>${Number(historical.annual[y]||0)} mm</div>`).join("")||"No hay acumulados anuales publicados.";
- document.getElementById("rain-years").innerHTML=html;document.getElementById("archive-years").innerHTML=html;
- const sel=document.getElementById("year-select");const years=historical.years.length?historical.years:[new Date().getFullYear()];
- sel.innerHTML=years.map(y=>`<option value="${y}">${y}</option>`).join("");
- const preferred=years.includes(new Date().getFullYear())?new Date().getFullYear():years[years.length-1];sel.value=String(preferred);selectedYear=preferred;renderArchive(preferred);
+ const html=historical.years.map(y=>`
+  <div class="year-box">
+   <strong>${y}</strong>
+   ${Number(historical.annual[y]||0)} mm
+  </div>
+ `).join("")||"No hay acumulados anuales publicados.";
+
+ document.getElementById("rain-years").innerHTML=html;
+ document.getElementById("archive-years").innerHTML=html;
+
+ const sel=document.getElementById("year-select");
+ const years=historical.years.length
+  ?historical.years
+  :[new Date().getFullYear()];
+
+ sel.innerHTML=years.map(y=>
+  `<option value="${y}">${y}</option>`
+ ).join("");
+
+ const preferred=years.includes(new Date().getFullYear())
+  ?new Date().getFullYear()
+  :years[years.length-1];
+
+ sel.value=String(preferred);
+ selectedYear=preferred;
+ renderArchive(preferred);
 }
+
 function renderArchive(year){
- selectedYear=Number(year);document.getElementById("archive-max").textContent=getYearExtreme("Temperatura máxima",selectedYear);document.getElementById("archive-min").textContent=getYearExtreme("Temperatura mínima",selectedYear);document.getElementById("archive-rain-day").textContent=getYearExtreme("Día Lluvia mas año",selectedYear);
- document.getElementById("archive-rain-total").textContent=`${Number(historical.annual[selectedYear]||0)} mm`;
+ selectedYear=Number(year);
+
+ document.getElementById("archive-max").textContent=
+  getYearExtreme("Temperatura máxima",selectedYear);
+
+ document.getElementById("archive-min").textContent=
+  getYearExtreme("Temperatura mínima",selectedYear);
+
+ document.getElementById("archive-rain-day").textContent=
+  getYearExtreme("Día Lluvia mas año",selectedYear);
+
+ document.getElementById("archive-rain-total").textContent=
+  `${Number(historical.annual[selectedYear]||0)} mm`;
 }
+
 function renderSummary(){
- const years=historical.years;const year=historical.summaryYear || (years.includes(new Date().getFullYear())?new Date().getFullYear():(years[years.length-1]||new Date().getFullYear()));
- document.getElementById("summary-year").textContent=year;document.getElementById("summary-max").textContent=getYearExtreme("Temperatura máxima",year);document.getElementById("summary-min").textContent=getYearExtreme("Temperatura mínima",year);document.getElementById("summary-rain-day").textContent=getYearExtreme("Día Lluvia mas año",year);document.getElementById("summary-rain-total").textContent=`${Number(historical.annual[year]||0)} mm`;
+ const years=historical.years;
+
+ const year=historical.summaryYear||
+  (years.includes(new Date().getFullYear())
+   ?new Date().getFullYear()
+   :(years[years.length-1]||new Date().getFullYear()));
+
+ document.getElementById("summary-year").textContent=year;
+
+ document.getElementById("summary-max").textContent=
+  getYearExtreme("Temperatura máxima",year);
+
+ document.getElementById("summary-min").textContent=
+  getYearExtreme("Temperatura mínima",year);
+
+ document.getElementById("summary-rain-day").textContent=
+  getYearExtreme("Día Lluvia mas año",year);
+
+ document.getElementById("summary-rain-total").textContent=
+  `${Number(historical.annual[year]||0)} mm`;
 }
+
 function renderEvents(){
- const cont=document.getElementById("lista-eventos");if(!historical.events.length){cont.textContent="No se encontraron eventos publicados.";return}
- cont.innerHTML=historical.events.map(e=>{const src=githubPhoto(e.photo);return `<article class="event-item"><strong>${esc(e.date.display)}</strong>${src?`<img src="${esc(src)}" alt="Fotografía del evento del ${esc(e.date.display)}" loading="lazy" onerror="this.style.display='none';this.insertAdjacentHTML('afterend','<div class=&quot;muted&quot;>No se pudo cargar esta fotografía. Revisar nombre, carpeta o rama en GitHub.</div>')">`:""}<p>${esc(e.desc)}</p></article>`}).join("");
+ const cont=document.getElementById("lista-eventos");
+
+ if(!historical.events.length){
+  cont.textContent="No se encontraron eventos publicados.";
+  return;
+ }
+
+ cont.innerHTML=historical.events.map(e=>{
+  const src=githubPhoto(e.photo);
+
+  return `
+   <article class="event-item">
+    <strong>${esc(e.date.display)}</strong>
+    ${src?`
+     <img
+      src="${esc(src)}"
+      alt="Fotografía del evento del ${esc(e.date.display)}"
+      loading="lazy"
+      onerror="this.style.display='none';this.insertAdjacentHTML('afterend','<div class=&quot;muted&quot;>No se pudo cargar esta fotografía. Revisar nombre, carpeta o rama en GitHub.</div>')"
+     >
+    `:""}
+    <p>${esc(e.desc)}</p>
+   </article>
+  `;
+ }).join("");
 }
+
 async function loadHistorical(){
- const st=document.getElementById("data-status");st.textContent="Actualizando Histórico Público…";
- try{const res=await fetch(cacheUrl(HIST_CSV_URL),{cache:"no-store"});if(!res.ok)throw new Error("HTTP "+res.status);
-  const rows=parseCSV(await res.text());window.historicalRows=rows;historical=readHistorical(rows);
-  renderEvents();renderYears();renderSummary();renderMonthly(selectedYear);
-  st.textContent=`Histórico Público actualizado. ${historical.events.length} eventos y ${historical.years.length} años identificados.`;
- }catch(err){st.textContent="No se pudo leer Histórico Público. Verificá que siga publicado como CSV y que permita acceso público.";document.getElementById("lista-eventos").textContent="No se pudieron cargar los eventos.";document.getElementById("tabla-meses").innerHTML='<tr><td colspan="5">No se pudieron cargar los datos históricos.</td></tr>'}
+ const st=document.getElementById("data-status");
+ st.textContent="Actualizando Histórico Público…";
+
+ try{
+  const res=await fetch(cacheUrl(HIST_CSV_URL),{cache:"no-store"});
+
+  if(!res.ok)throw new Error("HTTP "+res.status);
+
+  const rows=parseCSV(await res.text());
+
+  window.historicalRows=rows;
+  historical=readHistorical(rows);
+
+  renderEvents();
+  renderYears();
+  renderSummary();
+  renderMonthly(selectedYear);
+
+  st.textContent=
+   `Histórico Público actualizado. ${historical.events.length} eventos y ${historical.years.length} años identificados.`;
+
+ }catch(err){
+  st.textContent=
+   "No se pudo leer Histórico Público. Verificá que siga publicado como CSV y que permita acceso público.";
+
+  document.getElementById("lista-eventos").textContent=
+   "No se pudieron cargar los eventos.";
+
+  document.getElementById("tabla-meses").innerHTML=
+   '<tr><td colspan="5">No se pudieron cargar los datos históricos.</td></tr>';
+ }
 }
+
 function renderDays(days){
- const html=days.map(x=>{const info=wmoInfo(Number(x.code??1));return `<div class="day-box"><strong>${esc(x.d)}</strong><div class="ico">${info.ico}</div><div class="muted">${info.txt}</div><div>Máx: <strong>${x.max} °C</strong></div><div>Mín: ${x.min} °C</div></div>`}).join("");
- document.getElementById("forecast-strip").innerHTML=html;document.getElementById("forecast-full").innerHTML=html;
+ const html=days.map(x=>{
+  const info=wmoInfo(Number(x.code??1));
+
+  return `
+   <div class="day-box">
+    <strong>${esc(x.d)}</strong>
+    <div class="ico">${info.ico}</div>
+    <div class="muted">${info.txt}</div>
+    <div>Máx: <strong>${x.max} °C</strong></div>
+    <div>Mín: ${x.min} °C</div>
+   </div>
+  `;
+ }).join("");
+
+ document.getElementById("forecast-strip").innerHTML=html;
+ document.getElementById("forecast-full").innerHTML=html;
 }
+
 async function loadOpenMeteo(){
  const status=document.getElementById("forecast-status");
- const url="https://api.open-meteo.com/v1/forecast?latitude=-31.32&longitude=-65.06&current=temperature_2m,apparent_temperature,relative_humidity_2m,pressure_msl,wind_speed_10m,wind_direction_10m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=America%2FArgentina%2FCordoba&forecast_days=5";
- try{const res=await fetch(url);if(!res.ok)throw new Error("HTTP");const data=await res.json(),c=data.current,info=wmoInfo(Number(c.weather_code));
-  document.getElementById("cur-ico").textContent=info.ico;document.getElementById("hero-ico").textContent=info.ico;document.getElementById("cur-temp").textContent=`${Number(c.temperature_2m).toFixed(1)} °C`;document.getElementById("cur-feels").textContent=`${info.txt} · Sensación ${Number(c.apparent_temperature).toFixed(1)} °C`;document.getElementById("cur-hum").textContent=`${c.relative_humidity_2m} %`;document.getElementById("cur-pres").textContent=`${Math.round(c.pressure_msl)} mb`;document.getElementById("cur-wind").textContent=`${Math.round(c.wind_speed_10m)} km/h · ${degToCard(c.wind_direction_10m)}`;document.getElementById("cur-source").textContent="Open-Meteo en vivo";document.getElementById("cur-time").textContent=new Date().toLocaleTimeString("es-AR",{hour:"2-digit",minute:"2-digit"});const days=data.daily.time.map((t,i)=>({d:t.slice(8,10)+"/"+t.slice(5,7),max:Math.round(data.daily.temperature_2m_max[i]),min:Math.round(data.daily.temperature_2m_min[i]),code:data.daily.weather_code[i]}));renderDays(days);if(status)status.textContent="Pronóstico actualizado.";
- }catch{renderDays(FALLBACK_DAYS);if(status)status.textContent="No se pudo actualizar Open-Meteo; se muestran valores orientativos de respaldo."}
+
+ const url=
+  "https://api.open-meteo.com/v1/forecast?latitude=-31.32&longitude=-65.06&current=temperature_2m,apparent_temperature,relative_humidity_2m,pressure_msl,wind_speed_10m,wind_direction_10m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=America%2FArgentina%2FCordoba&forecast_days=5";
+
+ try{
+  const res=await fetch(url);
+
+  if(!res.ok)throw new Error("HTTP");
+
+  const data=await res.json();
+  const c=data.current;
+  const info=wmoInfo(Number(c.weather_code));
+
+  document.getElementById("cur-ico").textContent=info.ico;
+  document.getElementById("hero-ico").textContent=info.ico;
+
+  document.getElementById("cur-temp").textContent=
+   `${Number(c.temperature_2m).toFixed(1)} °C`;
+
+  document.getElementById("cur-feels").textContent=
+   `${info.txt} · Sensación ${Number(c.apparent_temperature).toFixed(1)} °C`;
+
+  document.getElementById("cur-hum").textContent=
+   `${c.relative_humidity_2m} %`;
+
+  document.getElementById("cur-pres").textContent=
+   `${Math.round(c.pressure_msl)} mb`;
+
+  document.getElementById("cur-wind").textContent=
+   `${Math.round(c.wind_speed_10m)} km/h · ${degToCard(c.wind_direction_10m)}`;
+
+  document.getElementById("cur-source").textContent=
+   "Open-Meteo en vivo";
+
+  document.getElementById("cur-time").textContent=
+   new Date().toLocaleTimeString("es-AR",{
+    hour:"2-digit",
+    minute:"2-digit"
+   });
+
+  const days=data.daily.time.map((t,i)=>({
+   d:t.slice(8,10)+"/"+t.slice(5,7),
+   max:Math.round(data.daily.temperature_2m_max[i]),
+   min:Math.round(data.daily.temperature_2m_min[i]),
+   code:data.daily.weather_code[i]
+  }));
+
+  renderDays(days);
+
+  if(status)status.textContent="Pronóstico actualizado.";
+
+ }catch{
+  renderDays(FALLBACK_DAYS);
+
+  if(status){
+   status.textContent=
+    "No se pudo actualizar Open-Meteo; se muestran valores orientativos de respaldo.";
+  }
+ }
 }
-document.querySelectorAll("#nav button").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll("#nav button").forEach(b=>b.classList.remove("active"));document.querySelectorAll(".tab").forEach(s=>s.classList.remove("active"));btn.classList.add("active");document.getElementById(btn.dataset.tab).classList.add("active")}));
-document.getElementById("btn-refresh").addEventListener("click",loadOpenMeteo);document.getElementById("btn-data-refresh").addEventListener("click",loadHistorical);document.getElementById("year-select").addEventListener("change",e=>{renderArchive(e.target.value);renderMonthly(Number(e.target.value));});
-renderDays(FALLBACK_DAYS);loadHistorical();loadOpenMeteo();
+
+/* Navegación entre pestañas. */
+document.querySelectorAll("#nav button").forEach(btn=>{
+ btn.addEventListener("click",()=>{
+  document.querySelectorAll("#nav button").forEach(b=>
+   b.classList.remove("active")
+  );
+
+  document.querySelectorAll(".tab").forEach(s=>
+   s.classList.remove("active")
+  );
+
+  btn.classList.add("active");
+
+  document.getElementById(btn.dataset.tab).classList.add("active");
+ });
+});
+
+document.getElementById("btn-refresh").addEventListener("click",loadOpenMeteo);
+
+document.getElementById("btn-data-refresh").addEventListener("click",loadHistorical);
+
+document.getElementById("year-select").addEventListener("change",e=>{
+ renderArchive(e.target.value);
+ renderMonthly(Number(e.target.value));
+});
+
+/* Carga inicial. */
+renderDays(FALLBACK_DAYS);
+loadHistorical();
+loadOpenMeteo();
+
 </script>
 </body>
 </html>
